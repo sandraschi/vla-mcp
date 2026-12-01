@@ -3,7 +3,7 @@
 ; stdio backend in detected AI tools (Claude/Cursor/Antigravity/OpenCode).
 !define MCP_REG_NAME "vla-mcp"
 !define MCP_REG_EXE "vla-mcp-backend.exe"
-!include "mcp-clients.nsh"
+!include "${__FILEDIR__}\mcp-clients.nsh"
 
 !macro KillVlaMcpFleetProcesses
   DetailPrint "Stopping vla-mcp processes..."
