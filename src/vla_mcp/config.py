@@ -53,6 +53,7 @@ class VLAConfig:
     worldlabs_gen_tool: str
     worldlabs_gen_arg: str
     yahboom_mcp_url: str | None
+    loona_mcp_url: str | None
     robotics_mcp_url: str | None
     avatar_mcp_url: str | None
     mcp_bridge_urls: str | None
@@ -93,6 +94,7 @@ class VLAConfig:
             worldlabs_gen_tool=os.getenv("VLA_WORLDLABS_GEN_TOOL", "generate_world_from_text"),
             worldlabs_gen_arg=os.getenv("VLA_WORLDLABS_GEN_ARG", "prompt"),
             yahboom_mcp_url=os.getenv("VLA_YAHBOOM_MCP_URL") or None,
+            loona_mcp_url=os.getenv("VLA_LOONA_MCP_URL") or None,
             robotics_mcp_url=os.getenv("VLA_ROBOTICS_MCP_URL") or None,
             avatar_mcp_url=os.getenv("VLA_AVATAR_MCP_URL") or None,
             mcp_bridge_urls=os.getenv("VLA_MCP_BRIDGE_URLS") or None,

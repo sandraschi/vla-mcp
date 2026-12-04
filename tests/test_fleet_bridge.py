@@ -98,3 +98,16 @@ async def test_pipeline_live_boomy_mocked(tmp_path, monkeypatch):
     assert out["success"] is True
     assert out["mode"] == "live"
     assert out["boomy_demo"] == "talkbot"
+
+
+def test_loona_petbot_edge_target_and_peer():
+    from vla_mcp.engine.xvla_adapter import XVLAAdapter
+
+    targets = XVLAAdapter.default().list_targets()["targets"]
+    ids = {t["id"] for t in targets}
+    assert "loona_petbot" in ids
+
+    bridge = FleetBridge.default()
+    assert bridge.peer_urls()["loona-mcp"] == "http://127.0.0.1:11069"
+    assert bridge._resolve_peer("loona") == ("loona-mcp", "http://127.0.0.1:11069")
+    assert bridge._resolve_peer("ky004") == ("loona-mcp", "http://127.0.0.1:11069")

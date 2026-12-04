@@ -85,7 +85,8 @@ async def test_bridge_status_bounds_hanging_probe():
 
     assert elapsed < 10
     assert out["success"] is True
-    assert len(out["peers"]) == 4
+    assert len(out["peers"]) == len(bridge.peer_urls())
+    assert len(out["peers"]) == 5
     assert all(p["reachable"] is False for p in out["peers"])
     assert all("deadline exceeded" in p["error"] for p in out["peers"])
 

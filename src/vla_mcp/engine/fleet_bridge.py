@@ -15,6 +15,7 @@ DEFAULT_PEERS = {
     "worldlabs-mcp": "http://127.0.0.1:10865",
     "robotics-mcp": "http://127.0.0.1:10706",
     "yahboom-mcp": "http://127.0.0.1:10892",
+    "loona-mcp": "http://127.0.0.1:11069",
     "avatarops": "http://127.0.0.1:10793",
 }
 
@@ -34,6 +35,7 @@ class FleetBridge:
             "worldlabs-mcp": self.config.worldlabs_mcp_url or DEFAULT_PEERS["worldlabs-mcp"],
             "robotics-mcp": self.config.robotics_mcp_url or DEFAULT_PEERS["robotics-mcp"],
             "yahboom-mcp": self.config.yahboom_mcp_url or DEFAULT_PEERS["yahboom-mcp"],
+            "loona-mcp": self.config.loona_mcp_url or DEFAULT_PEERS["loona-mcp"],
             "avatarops": self.config.avatar_mcp_url or DEFAULT_PEERS["avatarops"],
         }
 
@@ -125,6 +127,10 @@ class FleetBridge:
         alias = {
             "worldlabs": "worldlabs-mcp",
             "yahboom": "yahboom-mcp",
+            "loona": "loona-mcp",
+            "loona-mcp": "loona-mcp",
+            "loona-petbot": "loona-mcp",
+            "ky004": "loona-mcp",
             "robotics": "robotics-mcp",
             "robotics-mcp": "robotics-mcp",
             "avatar": "avatarops",
@@ -265,6 +271,8 @@ class FleetBridge:
                 endpoints.append(("POST", "/api/v1/control/tool", self._yahboom_tool_body(args)))
             elif tool_name == "yahboom_demo":
                 endpoints.extend(self._yahboom_demo_routes(args))
+        elif name == "loona-mcp":
+            endpoints.append(("POST", f"/api/tools/{tool_name}/call", {"arguments": args}))
 
         endpoints.extend(
             [
