@@ -1,8 +1,8 @@
 # Product Requirements Document - vla-mcp
 
-**Version:** 0.3.0  
-**Last updated:** 2026-05-31  
-**Upstream:** https://github.com/X-Square-Robot/wall-x  
+**Version:** 0.3.0
+**Last updated:** 2026-05-31
+**Upstream:** https://github.com/X-Square-Robot/wall-x
 **Fleet standard:** mcp-central-docs SOTA 3.2
 
 ## Overview
@@ -75,7 +75,6 @@ Wall-OSS-0.5 (edge infer) + WALL-WM (sim rollouts)
 ## Notebooks (2026-08-06)
 
 Three persistent notebooks: personal diary (manual), dev diary (agent-logged via
-la_diary - repo fixes, tools installed, bloopers, decisions), and an abridged
+vla_diary - repo fixes, tools installed, bloopers, decisions), and an abridged
 daily news digest pulled from aiwatcher-mcp. SQLite store, dashboard cards,
 /notebooks webapp page. See SPEC.md for the full spec.
-
