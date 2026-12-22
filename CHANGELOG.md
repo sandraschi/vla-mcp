@@ -1,5 +1,9 @@
 # Changelog
 
+## [Unreleased] - 2026-12-22
+### Fixed
+- `vla_shutdown` and `vla_fleet` (which can call any tool on a peer server) were flagged read-only. They are now flagged destructive, so MCP clients ask first. Regression test in `tests/test_tool_annotations.py`.
+
 ## [0.4.0b1] - 2026-10-25 — beta: full webapp, LLM chat, annotations, bounded probes
 ### Fixed
 - MCPB `mcpb/manifest.json` `${PWD}` → `${__dirname}` (bundle starts on real installs).

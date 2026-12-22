@@ -549,7 +549,7 @@ def build_mcp() -> FastMCP:
             )
         return _error_response(f"Unknown operation: {operation}", error_type="unknown_operation")
 
-    @mcp.tool(annotations=_READ_ONLY, output_schema=_OUT)
+    @mcp.tool(annotations=_DESTRUCTIVE, output_schema=_OUT)
     async def vla_fleet(
         operation: Annotated[
             Literal["bridge_status", "scenario_brief", "list_peers", "call_peer"],
@@ -694,7 +694,7 @@ def build_mcp() -> FastMCP:
         """
         return _wrap(get_help(topic), "Help topic ready.")
 
-    @mcp.tool(annotations=_READ_ONLY, output_schema=_OUT)
+    @mcp.tool(annotations=_DESTRUCTIVE, output_schema=_OUT)
     async def vla_shutdown() -> dict[str, Any]:
         """VLA_SHUTDOWN - Orderly self-termination for agents and the fleet launcher.
 
