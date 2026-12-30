@@ -120,15 +120,14 @@ class WorldModelRunner:
         horizon_steps: int = 32,
         dt: float = 0.02,
     ) -> dict:
-        """Prepares a prompt-conditioned neural rollout inside Genie 4."""
-        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        """Describes a mock rollout. No live Genie 4 path exists, with or without an API key."""
         return {
             "success": True,
             "model": "Genie 4",
-            "mode": "live" if api_key else "mock_preview",
+            "mode": "mock_preview",
             "scenario_prompt": scenario_prompt,
             "horizon_steps": horizon_steps,
             "dt": dt,
-            "message": "Genie 4 world model rollout prepared for robotics dojo.",
-            "next_step": "Execute pipeline/11_genie4_world_model_evaluator.py for neural rollout and plausibility gating.",
+            "message": "Mock rollout parameters only. Live Genie 4 rollouts are not implemented.",
+            "next_step": "pipeline/11_genie4_world_model_evaluator.py prints hand-written sample numbers.",
         }

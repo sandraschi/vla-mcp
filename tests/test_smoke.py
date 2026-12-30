@@ -339,3 +339,12 @@ def test_genie4_world_model_operations():
     assert prep["success"] is True
     assert prep["horizon_steps"] == 16
     assert "Genie 4" in prep["message"]
+
+
+def test_genie4_rollout_is_never_reported_as_live(monkeypatch):
+    from vla_mcp.engine.world_model_runner import WorldModelRunner
+
+    monkeypatch.setenv("GEMINI_API_KEY", "some-key")
+    prep = WorldModelRunner.default().genie4_rollout_prepare()
+    assert prep["mode"] == "mock_preview"
+    assert "not implemented" in prep["message"]
